@@ -18,7 +18,9 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
 </head>
 <body>
     <h1>Data Anggota Perpustakaan</h1>
-
+    <a href="form_anggota.php">
+        <button>Tambah Anggota</button>
+    </a>
     <table border = '1'>
     <thead>
         <tr>
@@ -29,6 +31,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
             <th>Nomor HP</th>
             <th>Jenis Anggota</th>
             <th>Alamat</th>
+            <th>Action</th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody>
@@ -42,6 +46,17 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
             <td><?= htmlspecialchars($row['no_hp']); ?></td>
             <td><?= htmlspecialchars($row['jenis_anggota']); ?></td>
             <td><?= htmlspecialchars($row['alamat']); ?></td>
+            <td>
+                <form action="hapus_anggota.php" method="POST" style="display:inline;"
+                 onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                 <input type="hidden" name="id" value="<?= $row['id']; ?>">
+                 <button type="submit">Hapus</button>
+                 </form>
+            </td>
+            <td>
+                <a href="update_anggota.php?id=<?= $row['id']; ?>">
+                    Edit
+                </a>
         </tr>
         <?php }; ?>
     </tbody>
