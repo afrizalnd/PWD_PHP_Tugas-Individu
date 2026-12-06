@@ -2,7 +2,8 @@
 //Nama: Afrizal Nur Ditya
 //NIM: 250202097
 //Kelas: TI 2D
-
+session_start();
+require_once ('auth.php');
 require_once ('koneksi.php');
 
 $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
@@ -18,8 +19,17 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
 </head>
 <body>
     <h1>Data Anggota Perpustakaan</h1>
+    <h2>Selamat datang <?= $_SESSION['username']; ?></h2>
+
     <a href="form_anggota.php">
+
+    <form action="logout.php" method="POST" style="display:inline;"
+    onsubmit="return confirm('Yakin ingin logout?');">
+    <button type="submit">Logout</button>
+    </form>
+
         <button>Tambah Anggota</button>
+        <br><br>
     </a>
     <table border = '1'>
     <thead>
